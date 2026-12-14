@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TECH FITNESS｜科技健身</title>
+<style>
+*{box-sizing:border-box}
+:root{
+  --green:#b9ff00;
+  --bg:#090c0e;
+  --card:#151a1d;
+  --muted:#9ca5ad;
+}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:white;
+  font-family:Arial,"Microsoft JhengHei",sans-serif;
+}
+header{
+  position:sticky;top:0;z-index:10;
+  background:#090c0ef2;backdrop-filter:blur(15px);
+  border-bottom:1px solid #252b2e;
+  display:flex;align-items:center;
+  justify-content:space-between;padding:20px 6%;
+}
+.logo{font-size:23px;font-weight:900;font-style:italic}
+.green{color:var(--green)}
+nav{display:flex;gap:25px}
+a{color:inherit;text-decoration:none}
+nav a{font-size:14px;color:#ccc}
+nav a:hover{color:var(--green)}
+button,.btn{
+  display:inline-block;background:var(--green);
+  color:#101500;border:0;border-radius:9px;
+  padding:14px 24px;font-size:15px;
+  font-weight:bold;cursor:pointer;transition:.2s;
+}
+button:hover,.btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.secondary{
+  background:transparent;color:white;
+  border:1px solid #687078;
+}
+.hero{
+  min-height:600px;display:flex;align-items:center;
+  padding:80px 7%;
+  background:
+  linear-gradient(90deg,#090c0efc 5%,#090c0eb0 52%,#090c0e25),
+  linear-gradient(0deg,#090c0e,transparent 40%),
+  url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1800&q=85')
+  center/cover;
+}
+.hero h1{
+  font-size:clamp(48px,8vw,110px);
+  line-height:.96;margin:22px 0;
+  letter-spacing:-3px;font-weight:900;
+  font-style:italic;
+}
+.hero h2{font-size:30px;margin:20px 0}
+.hero p{color:#c0c7cc;line-height:1.8}
+.tag{
+  color:var(--green);font-size:12px;
+  letter-spacing:4px;font-weight:bold;
+}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+main{max-width:1300px;margin:auto;padding:0 6% 100px}
+section{padding-top:75px;scroll-margin-top:55px}
+section h2{font-size:30px;margin:10px 0 24px}
+.grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+.card{
+  background:var(--card);border:1px solid #282f33;
+  border-radius:18px;padding:24px;
+}
+.card p,.muted{color:var(--muted);line-height:1.7}
+.stat{font-size:36px;font-weight:900;margin:12px 0}
+.stat small{font-size:14px;color:var(--muted)}
+.workout{
+  min-height:260px;background-size:cover;
+  background-position:center;display:flex;
+  flex-direction:column;justify-content:flex-end;
+  overflow:hidden;
+}
+.workout h3{font-size:25px;margin:0}
+.workout button{align-self:flex-start}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.tabs button{background:#20262a;color:#ccc}
+.tabs .active{background:var(--green);color:#101500}
+.row{
+  display:flex;align-items:center;
+  justify-content:space-between;gap:15px;
+  border-bottom:1px solid #303639;padding:16px 0;
+}
+.row:last-child{border:0}
+.row h3{margin:0 0 7px}
+.row p{margin:0;font-size:14px}
+.row button{padding:10px 15px;white-space:nowrap}
+.timer{text-align:center}
+.clock{
+  font-size:clamp(55px,8vw,90px);
+  font-weight:900;color:var(--green);
+  font-variant-numeric:tabular-nums;margin:25px 0;
+}
+.two{grid-template-columns:repeat(2,1fr)}
+input,select{
+  width:100%;padding:14px;margin:8px 0 15px;
+  border-radius:8px;border:1px solid #364047;
+  background:#0e1215;color:white;font-size:16px;
+}
+label{display:block;font-size:14px;color:#bec5cb}
+.result{color:var(--green);font-size:20px;margin-top:20px}
+.progress{
+  height:7px;background:#30383b;border-radius:10px;
+  overflow:hidden;margin-top:18px;
+}
+.progress div{
+  background:var(--green);height:100%;
+  transition:width .3s;width:0;
+}
+footer{
+  text-align:center;color:var(--muted);
+  border-top:1px solid #252b2e;padding:40px 20px;
+}
+.mobile{display:none}
+@media(max-width:760px){
+  nav{display:none}
+  header{padding:15px 5%}
+  .logo{font-size:19px}
+  header .btn{padding:10px 14px;font-size:13px}
+  .hero{min-height:530px;padding:60px 6%}
+  .hero h1{letter-spacing:-2px}
+  .hero h2{font-size:24px}
+  .grid,.two{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(3,1fr);gap:8px}
+  .stats .card{padding:13px 9px;font-size:12px}
+  .stat{font-size:25px}
+  .stat small{display:block;font-size:12px}
+  .mobile{
+    position:fixed;bottom:0;left:0;right:0;
+    background:#101518f5;display:flex;
+    justify-content:space-around;
+    padding:17px 0 calc(17px + env(safe-area-inset-bottom));
+    border-top:1px solid #303638;z-index:20;
+    font-size:13px;
+  }
+  .mobile a:hover{color:var(--green)}
+  footer{padding-bottom:95px}
+  section{padding-top:55px}
+  .card{padding:19px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a href="#" class="logo">
+    <span class="green">⚡ TECH</span> FITNESS
+  </a>
+  <nav>
+    <a href="#">首頁</a>
+    <a href="#training">健身課表</a>
+    <a href="#tools">身體數據</a>
+    <a href="#records">訓練紀錄</a>
+    <a href="#booking">教練預約</a>
+  </nav>
+  <a class="btn" href="#training">開始訓練 ↗</a>
+</header>
+
+<div class="hero">
+  <div>
+    <div class="tag">SMART FITNESS PLATFORM</div>
+    <h1>TRAIN<br><span class="green">SMARTER.</span></h1>
+    <h2>突破極限，成就更好的自己。</h2>
+    <p>從第一組訓練到每一次突破。<br>
+       用數據掌握進步，打造專屬你的健身生活。</p>
+    <div class="actions">
+      <a href="#training" class="btn">開始訓練 →</a>
+      <a href="#booking" class="btn secondary">預約體驗</a>
+    </div>
+  </div>
+</div>
+
+<main>
+  <section>
+    <div class="tag">DASHBOARD</div>
+    <h2>我的健身總覽</h2>
+    <div class="grid stats">
+      <div class="card">
+        今日完成
+        <div class="stat green">
+          <span id="today">0</span> <small>項動作</small>
+        </div>
+      </div>
+      <div class="card">
+        累計訓練
+        <div class="stat">
+          <span id="total">0</span> <small>項動作</small>
+        </div>
+      </div>
+      <div class="card">
+        運動天數
+        <div class="stat">
+          <span id="days">0</span> <small>天</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="training">
+    <div class="tag">WORKOUT PROGRAMS</div>
+    <h2>探索訓練</h2>
+    <div class="grid">
+      <div class="card workout" style="background-image:
+        linear-gradient(transparent,#080b0ef5),
+        url('https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=750&q=80')">
+        <h3>增肌訓練</h3>
+        <p>重量訓練 · 45 分鐘</p>
+        <button onclick="choose(0)">查看課表 →</button>
+      </div>
+      <div class="card workout" style="background-image:
+        linear-gradient(transparent,#080b0ef5),
+        url('https://images.unsplash.com/photo-1538805060514-97d9cc17730c?auto=format&fit=crop&w=750&q=80')">
+        <h3>燃脂有氧</h3>
+        <p>心肺訓練 · 30 分鐘</p>
+        <button onclick="choose(1)">查看課表 →</button>
+      </div>
+      <div class="card workout" style="background-image:
+        linear-gradient(transparent,#080b0ef5),
+        url('https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=750&q=80')">
+        <h3>核心強化</h3>
+        <p>徒手訓練 · 20 分鐘</p>
+        <button onclick="choose(2)">查看課表 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="plan">
+    <div class="tag">YOUR PLAN</div>
+    <h2>今日訓練課表</h2>
+    <div class="tabs" id="tabs">
+      <button onclick="showPlan(0)">增肌</button>
+      <button onclick="showPlan(1)">減脂</button>
+      <button onclick="showPlan(2)">核心</button>
+      <button onclick="showPlan(3)">伸展</button>
+    </div>
+    <div class="card">
+      <div id="exerciseList"></div>
+      <div class="progress"><div id="bar"></div></div>
+      <p id="progressText"></p>
+    </div>
+  </section>
+
+  <section id="tools">
+    <div class="tag">FITNESS TOOLS</div>
+    <h2>健身工具</h2>
+    <div class="grid two">
+      <div class="card timer">
+        <h3>組間休息計時器</h3>
+        <div class="clock" id="clock">01:00</div>
+        <div class="tabs" style="justify-content:center">
+          <button onclick="setTimer(30)">30 秒</button>
+          <button onclick="setTimer(60)">60 秒</button>
+          <button onclick="setTimer(90)">90 秒</button>
+        </div>
+        <button id="start" onclick="toggleTimer()">開始</button>
+        <button class="secondary" onclick="setTimer(duration)">
+          重設
+        </button>
+        <p id="timerMsg" aria-live="polite">準備好再開始下一組</p>
+      </div>
+
+      <div class="card">
+        <h3>身體數據分析</h3>
+        <form id="bmiForm">
+          <label>身高（公分）
+            <input id="height" type="number" min="50"
+              max="250" step="0.1" placeholder="170" required>
+          </label>
+          <label>體重（公斤）
+            <input id="weight" type="number" min="10"
+              max="500" step="0.1" placeholder="65" required>
+          </label>
+          <button>計算 BMI</button>
+        </form>
+        <div id="bmiResult" class="result" aria-live="polite"></div>
+        <p>使用台灣成人 BMI 標準，結果僅供健康管理參考。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="records">
+    <div class="tag">TRAINING HISTORY</div>
+    <h2>訓練紀錄</h2>
+    <div class="card">
+      <div id="history"></div>
+      <p>紀錄會儲存在目前裝置的瀏覽器中。</p>
+    </div>
+  </section>
+
+  <section id="booking">
+    <div class="tag">PERSONAL TRAINING</div>
+    <h2>預約專屬教練</h2>
+    <div class="grid two">
+      <div class="card">
+        <h3 class="green">找到適合你的訓練方式</h3>
+        <p>依照你的目標選擇體驗課程。</p>
+        <div class="row">01　增肌與力量訓練</div>
+        <div class="row">02　減脂與體能提升</div>
+        <div class="row">03　新手健身入門</div>
+        <div class="row">04　核心與動作控制</div>
+      </div>
+      <form class="card" id="bookingForm">
+        <label>姓名
+          <input placeholder="請輸入姓名" required>
+        </label>
+        <label>聯絡電話
+          <input type="tel" placeholder="請輸入電話" required>
+        </label>
+        <label>體驗課程
+          <select>
+            <option>增肌與力量訓練</option>
+            <option>減脂與體能提升</option>
+            <option>新手健身入門</option>
+            <option>核心與動作控制</option>
+          </select>
+        </label>
+        <label>希望預約的日期
+          <input type="date" id="date" required>
+        </label>
+        <button>預覽預約資料</button>
+        <p id="bookingMsg" aria-live="polite">
+          示範表單，目前尚未連接預約系統。
+        </p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="logo"><span class="green">TECH</span> FITNESS</div>
+  <p>TRAIN SMARTER. LIVE STRONGER.</p>
+  <small>© 2026 TECH FITNESS</small>
+</footer>
+
+<div class="mobile">
+  <a href="#">首頁</a>
+  <a href="#training">課表</a>
+  <a href="#tools">工具</a>
+  <a href="#records">紀錄</a>
+  <a href="#booking">預約</a>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+const plans = [
+  [
+    ["徒手深蹲","3 組 × 12 次","雙腳約與肩同寬，臀部向後坐。"],
+    ["伏地挺身","3 組 × 10 次","保持軀幹穩定，可採跪姿。"],
+    ["啞鈴划船","3 組 × 12 次","背部保持自然，手肘向後拉。"],
+    ["臀橋","3 組 × 15 次","腳掌踩穩，收緊臀部抬起骨盆。"]
+  ],
+  [
+    ["原地踏步","3 組 × 60 秒","保持自然呼吸，雙臂交替擺動。"],
+    ["開合步","3 組 × 40 秒","左右交替踏出，配合雙手上舉。"],
+    ["登山者","3 組 × 20 秒","雙手撐穩，交替將膝蓋向前帶。"],
+    ["快走","15 分鐘","保持可說話的運動強度。"]
+  ],
+  [
+    ["棒式","3 組 × 30 秒","手肘位於肩膀下方，避免腰部下沉。"],
+    ["死蟲式","3 組 × 10 次","仰躺，交替伸展對側手腳。"],
+    ["鳥狗式","3 組 × 10 次","四足跪姿，伸展對側手腳。"],
+    ["側棒式","左右各 2 組 × 20 秒","保持身體側面穩定。"]
+  ],
+  [
+    ["胸肌伸展","左右各 30 秒","手臂靠牆，身體緩慢轉向另一側。"],
+    ["髖屈肌伸展","左右各 30 秒","半跪姿，骨盆輕微向前移動。"],
+    ["大腿後側伸展","左右各 30 秒","背部保持自然，從髖關節前傾。"],
+    ["貓牛式","10 次","配合呼吸緩慢活動脊椎。"]
+  ]
+];
+
+function todayKey(){
+  const d = new Date();
+  return [
+    d.getFullYear(),
+    String(d.getMonth()+1).padStart(2,"0"),
+    String(d.getDate()).padStart(2,"0")
+  ].join("-");
+}
+
+let records=[];
+try{
+  const saved=JSON.parse(localStorage.getItem("tf_records")||"[]");
+  if(Array.isArray(saved)) records=saved;
+}catch{}
+
+let current=0;
+
+function save(){
+  try{
+    localStorage.setItem("tf_records",JSON.stringify(records));
+  }catch{
+    alert("瀏覽器無法儲存資料，紀錄僅保留至本次頁面關閉。");
+  }
+}
+
+function choose(i){
+  showPlan(i);
+  $("plan").scrollIntoView({behavior:"smooth"});
+}
+
+function showPlan(i){
+  current=i;
+  document.querySelectorAll("#tabs button").forEach((b,j)=>{
+    b.classList.toggle("active",i===j);
+  });
+
+  let count=0;
+
+  $("exerciseList").innerHTML=plans[i].map((e,j)=>{
+    const done=records.some(r=>
+      r.date===todayKey()&&r.plan===i&&r.index===j
+    );
+    if(done)count++;
+    return `
+      <div class="row">
+        <div>
+          <h3>${e[0]}</h3>
+          <p>${e[1]}</p>
+          <details>
+            <summary style="color:#b9ff00;cursor:pointer;font-size:13px;margin-top:8px">
+              動作教學
+            </summary>
+            <p>${e[2]}</p>
+          </details>
+        </div>
+        <button class="${done?"secondary":""}"
+          onclick="completeExercise(${j})">
+          ${done?"✓ 已完成":"完成"}
+        </button>
+      </div>`;
+  }).join("");
+
+  $("bar").style.width=(count/plans[i].length*100)+"%";
+  $("progressText").textContent=
+    `訓練進度 ${count} / ${plans[i].length}`;
+  updateStats();
+}
+
+function completeExercise(j){
+  const id=records.findIndex(r=>
+    r.date===todayKey()&&r.plan===current&&r.index===j
+  );
+  if(id>=0){
+    records.splice(id,1);
+  }else{
+    records.unshift({
+      date:todayKey(),
+      plan:current,
+      index:j,
+      name:plans[current][j][0]
+    });
+  }
+  save();
+  showPlan(current);
+}
+
+function updateStats(){
+  $("today").textContent=
+    records.filter(r=>r.date===todayKey()).length;
+  $("total").textContent=records.length;
+  $("days").textContent=new Set(records.map(r=>r.date)).size;
+
+  $("history").replaceChildren();
+
+  if(!records.length){
+    $("history").textContent="尚無紀錄，完成第一個動作吧！";
+    return;
+  }
+
+  records.forEach(r=>{
+    const row=document.createElement("div");
+    row.className="row";
+    const name=document.createElement("strong");
+    name.textContent="✓ "+r.name;
+    const date=document.createElement("span");
+    date.className="muted";
+    date.textContent=r.date;
+    row.append(name,date);
+    $("history").append(row);
+  });
+}
+
+let duration=60;
+let remaining=60;
+let timer=null;
+let deadline=0;
+
+function displayTime(){
+  $("clock").textContent=
+    String(Math.floor(remaining/60)).padStart(2,"0")
+    +":"+String(remaining%60).padStart(2,"0");
+}
+
+function setTimer(seconds){
+  clearInterval(timer);
+  timer=null;
+  duration=remaining=seconds;
+  $("start").textContent="開始";
+  $("timerMsg").textContent="準備好再開始下一組";
+  displayTime();
+}
+
+function toggleTimer(){
+  if(timer!==null){
+    clearInterval(timer);
+    timer=null;
+    $("start").textContent="繼續";
+    $("timerMsg").textContent="已暫停";
+    return;
+  }
+
+  if(remaining===0)remaining=duration;
+  displayTime();
+  deadline=Date.now()+remaining*1000;
+  $("start").textContent="暫停";
+  $("timerMsg").textContent="休息中…";
+
+  timer=setInterval(()=>{
+    remaining=Math.max(0,Math.ceil((deadline-Date.now())/1000));
+    displayTime();
+    if(remaining===0){
+      clearInterval(timer);
+      timer=null;
+      $("start").textContent="重新開始";
+      $("timerMsg").textContent="休息結束！準備下一組";
+    }
+  },200);
+}
+
+$("bmiForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const height=Number($("height").value)/100;
+  const weight=Number($("weight").value);
+  const bmi=weight/(height*height);
+  const category=bmi<18.5?"體重過輕":
+    bmi<24?"健康體位":bmi<27?"體重過重":"肥胖";
+  $("bmiResult").textContent=
+    `BMI ${bmi.toFixed(1)}｜${category}`;
+});
+
+$("date").min=todayKey();
+
+$("bookingForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const form=e.currentTarget;
+  $("bookingMsg").textContent=
+    `${form.elements[0].value}，您選擇了 ${
+      form.elements[2].value
+    }，日期為 ${$("date").value}。此為預覽，尚未送出預約。`;
+});
+
+showPlan(0);
+</script>
+</body>
+</html>
